@@ -1,0 +1,233 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap");
+
+:root {
+  --border: #d6d6d6;
+  --text: #111;
+  --muted: #666;
+  --bg: #ffffff;
+  --codebg: #f7f7f7;
+  --sidebar-w: 280px;  
+  --gap: 16px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: "Roboto", sans-serif;
+  font-weight: 300;
+  line-height: 1.5;
+  scroll-behavior: smooth;
+  color: var(--text);
+  background: var(--bg);
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Links */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/*  DESKTOP LAYOUT (default) */
+body {
+  display: flex;
+  gap: var(--gap);
+}
+
+/* LEFT SIDEBAR */
+header {
+  width: var(--sidebar-w);
+  flex: 0 0 var(--sidebar-w);
+  border-right: 1px solid var(--border);
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  overflow: auto;
+}
+
+nav h1 {
+  font-size: 1.3rem;
+  font-weight: 500;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+nav ul {
+  list-style: none;
+}
+
+nav ul a {
+  display: block;
+}
+
+nav ul li {
+  border-bottom: 1px solid var(--border);
+  padding: 12px;
+  font-size: 14px;
+}
+
+nav ul li:hover {
+  background: #f0f0f0;
+  transition: 0.2s ease-in-out;
+}
+
+/* MAIN */
+main {
+  flex: 1;
+  min-width: 0; 
+  padding: 32px;
+}
+
+/* Sections */
+section {
+  margin-bottom: 42px;
+  scroll-margin: 20px;
+}
+
+section h2 {
+  font-size: 22px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+}
+
+section article {
+  max-width: 1100px;
+  font-size: 14px;
+  margin-left: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: var(--text);
+}
+
+section article p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+section article ul {
+  margin-left: 18px;
+}
+
+section article ul li {
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+
+code {
+  display: block;
+  background: var(--codebg);
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/*  LARGE SCREENS (1440px+) */
+@media (min-width: 1440px) {
+  main {
+    padding: 44px 60px;
+  }
+  section article {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 992px) {
+  body {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  header {
+    width: 100%;
+    height: auto;
+    position: static;   
+    top: auto;
+    z-index: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  nav h1 {
+    border-bottom: none;
+    padding: 12px;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 10px;
+    padding: 10px 12px 12px;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    border-top: 1px solid var(--border);
+  }
+
+  nav ul li {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 12px;
+    background: #fff;
+    font-size: 13px;
+    flex: 0 0 auto;
+  }
+
+  main {
+    padding: 20px 14px;
+  }
+
+  section article {
+    margin-left: 0;
+  }
+}
+
+
+/*  PHONES (<= 600px) */
+@media (max-width: 600px) {
+  nav h1 {
+    font-size: 1.05rem;
+    font-weight: 500;
+  }
+
+  main {
+    padding: 16px 12px;
+  }
+
+  section h2 {
+    font-size: 18px;
+  }
+
+  section article p,
+  section article {
+    font-size: 13px;
+  }
+
+  code {
+    padding: 12px;
+    font-size: 12px;
+  }
+}
+
+/* VERY SMALL PHONES (<= 360px */
+@media (max-width: 360px) {
+  nav ul li {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+}
